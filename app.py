@@ -10,9 +10,11 @@ from joblib import load
 st.set_page_config(page_title="Customer Churn Prediction", page_icon="📉")
 
 
-@st.cache_resource            # load the model once, not on every click
+@st.cache_resource            # train the model once, not on every click
 def get_model():
-    return load("churn_pipeline.joblib")
+    from churn_main import load_data, build_pipeline
+    X, y = load_data()
+    return build_pipeline().fit(X, y)
 
 
 model = get_model()
